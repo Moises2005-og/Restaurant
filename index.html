@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="L'Anima Ristorante - Experiência gastronômica italiana autoral e contemporânea. Reserve sua mesa online.">
+  <title>L'Anima Ristorante | Gastronomia Italiana Exclusiva</title>
+  
+  <!-- Bootstrap 5.3 CSS Local -->
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons Local -->
+  <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Toast de Sucesso para Reserva -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="reservationToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header bg-dark text-light border-bottom border-secondary">
+        <strong class="me-auto text-gold"><i class="bi bi-check2-circle me-2"></i>Reserva Confirmada!</strong>
+        <small class="text-muted">Agora mesmo</small>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Fechar"></button>
+      </div>
+      <div class="toast-body text-light">
+        Sua mesa no <strong class="text-gold">L'Anima</strong> foi reservada com sucesso. Enviamos os detalhes por e-mail e SMS. Esperamos você!
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand" href="#home" id="brand-logo">
+        L'<span>Anima</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation" id="nav-toggle-btn">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home" id="nav-link-home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#sobre" id="nav-link-sobre">Sobre</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#cardapio" id="nav-link-cardapio">Cardápio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#depoimentos" id="nav-link-depoimentos">Opiniões</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#reservar" id="nav-link-reservar">Contato</a>
+          </li>
+          <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+            <a class="btn-outline-gold" href="#reservar" id="nav-btn-reserva">Reservar Mesa</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="container">
+      <div class="row align-items-center min-vh-100 py-5">
+        <div class="col-lg-6 text-start">
+          <span class="hero-subtitle">Bem-vindo ao L'Anima</span>
+          <h1 class="hero-title text-light">A Essência da Cozinha <span class="text-gold">Italiana Autoral</span></h1>
+          <p class="hero-desc">Descubra uma experiência sensorial única onde a tradição clássica se encontra com técnicas contemporâneas sob o comando de chefs renomados.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#cardapio" class="btn-gold" id="hero-btn-menu">Ver Cardápio</a>
+            <a href="#reservar" class="btn-outline-gold" id="hero-btn-reserve">Fazer Reserva</a>
+          </div>
+        </div>
+        <div class="col-lg-6 hero-image-container">
+          <div class="hero-image-bg-glow"></div>
+          <div class="hero-image-wrapper">
+            <img src="images/hero_dish.png" alt="Massa trufada artesanal do L'Anima" class="hero-img img-fluid" id="hero-dish-img">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section reveal" id="sobre">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-5 mb-lg-0">
+          <div class="about-img-container">
+            <div class="about-img-back">
+              <img src="images/menu_main.png" alt="Chefs preparando prato" class="img-fluid w-100" id="about-bg-img">
+            </div>
+            <div class="about-img-front">
+              <img src="images/menu_starter.png" alt="Ingredientes frescos" class="img-fluid w-100" id="about-fg-img">
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 ps-lg-5">
+          <span class="section-subtitle">Nossa Jornada</span>
+          <h2 class="section-title text-start text-light">História, Paixão e <span class="text-gold">Ingredientes Puros</span></h2>
+          <p class="text-light-50 mb-4">Fundado sob o pilar de que a comida nutre a alma (<i>l'anima</i> em italiano), nosso restaurante preza pela autenticidade e respeito aos ciclos da natureza. Importamos nossos trigos, azeites e trufas das melhores regiões da Itália, enquanto selecionamos vegetais e proteínas orgânicas de produtores locais artesanais.</p>
+          <p class="text-muted mb-4">Cada prato é uma sinfonia pensada nos mínimos detalhes: do aroma da massa fresca cozida al dente à combinação sofisticada de texturas e temperaturas que surpreendem a cada garfada.</p>
+          <div class="row mt-4">
+            <div class="col-sm-6 mb-3">
+              <h5 class="text-gold"><i class="bi bi-award me-2"></i> Ingredientes Premium</h5>
+              <p class="small text-muted">Apenas produtos com certificação DOP e ingredientes frescos sazonais.</p>
+            </div>
+            <div class="col-sm-6 mb-3">
+              <h5 class="text-gold"><i class="bi bi-clock me-2"></i> Experiência Exclusiva</h5>
+              <p class="small text-muted">Atendimento intimista focado em harmonização de vinhos e pratos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="menu-section" id="cardapio">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-subtitle">Seleção Especial</span>
+        <h2 class="section-title text-light">Descubra Nossos <span class="text-gold">Pratos de Assinatura</span></h2>
+      </div>
+
+      <!-- Menu Categories Filter -->
+      <div class="menu-filters reveal" id="category-filters-container">
+        <button class="filter-btn active" data-filter="all" id="btn-filter-all">Todos</button>
+        <button class="filter-btn" data-filter="starter" id="btn-filter-starter">Entradas</button>
+        <button class="filter-btn" data-filter="main" id="btn-filter-main">Pratos Principais</button>
+        <button class="filter-btn" data-filter="dessert" id="btn-filter-dessert">Sobremesas</button>
+        <button class="filter-btn" data-filter="drinks" id="btn-filter-drinks">Drinques</button>
+      </div>
+
+      <!-- Menu Grid Items -->
+      <div class="menu-grid reveal" id="menu-items-grid">
+        
+        <!-- Item 1 - Starter -->
+        <div class="menu-item-card" data-category="starter" id="menu-item-starter-1">
+          <div class="menu-item-img-wrapper">
+            <span class="menu-item-tag">Entrada</span>
+            <img src="images/menu_starter.png" alt="Bruschetta Caprese" class="menu-item-img">
+          </div>
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Bruschetta Caprese Premium</h3>
+            <span class="menu-item-price">R$ 48</span>
+          </div>
+          <p class="menu-item-desc">Tomates cereja heirloom grelhados, mozzarella de búfala fresca e pesto de manjericão genovês sobre fatia crocante de pão sourdough rústico.</p>
+        </div>
+
+        <!-- Item 2 - Main -->
+        <div class="menu-item-card" data-category="main" id="menu-item-main-1">
+          <div class="menu-item-img-wrapper">
+            <span class="menu-item-tag">Prato Principal</span>
+            <img src="images/hero_dish.png" alt="Massa Trufada" class="menu-item-img">
+          </div>
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Tagliolini al Tartufo Nero</h3>
+            <span class="menu-item-price">R$ 115</span>
+          </div>
+          <p class="menu-item-desc">Massa artesanal fresca salteada na manteiga de trufas pretas, finalizada com lascas de trufas frescas e queijo pecorino romano ralado na hora.</p>
+        </div>
+
+        <!-- Item 3 - Main -->
+        <div class="menu-item-card" data-category="main" id="menu-item-main-2">
+          <div class="menu-item-img-wrapper">
+            <span class="menu-item-tag">Prato Principal</span>
+            <img src="images/menu_main.png" alt="Filet Mignon" class="menu-item-img">
+          </div>
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Filetto ai Tre Pepi</h3>
+            <span class="menu-item-price">R$ 138</span>
+          </div>
+          <p class="menu-item-desc">Filet mignon grelhado em crosta de três pimentas, servido com aveludado purê de batatas trufado e redução brilhante de vinho Chianti.</p>
+        </div>
+
+        <!-- Item 4 - Dessert -->
+        <div class="menu-item-card" data-category="dessert" id="menu-item-dessert-1">
+          <div class="menu-item-img-wrapper">
+            <span class="menu-item-tag">Sobremesa</span>
+            <img src="images/menu_dessert.png" alt="Tiramisu de Assinatura" class="menu-item-img">
+          </div>
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Tiramisù de Assinatura</h3>
+            <span class="menu-item-price">R$ 42</span>
+          </div>
+          <p class="menu-item-desc">Uma versão desconstruída do clássico italiano com generosas camadas de creme de mascarpone trufado, biscoito artesanal banhado em café expresso e cacau belga 100%.</p>
+        </div>
+
+        <!-- Item 5 - Drinks -->
+        <div class="menu-item-card" data-category="drinks" id="menu-item-drinks-1">
+          <div class="menu-item-img-wrapper">
+            <span class="menu-item-tag">Coquetelaria</span>
+            <img src="images/menu_cocktail.png" alt="Cocktail L'Anima" class="menu-item-img">
+          </div>
+          <div class="menu-item-header">
+            <h3 class="menu-item-title">Negroni Infuso Oro</h3>
+            <span class="menu-item-price">R$ 45</span>
+          </div>
+          <p class="menu-item-desc">Gin premium infuso com nibs de cacau, vermute tinto envelhecido em barril, Campari e aroma de casca de laranja bahia flambada sob névoa aromática.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section reveal" id="depoimentos">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="section-subtitle">A Opinião dos Clientes</span>
+        <h2 class="section-title text-light">A Experiência no <span class="text-gold">L'Anima</span></h2>
+      </div>
+
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner py-4">
+          
+          <!-- Testimonial 1 -->
+          <div class="carousel-item active">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"O L'Anima não oferece apenas um jantar, mas uma verdadeira jornada gastronômica. A massa com trufas pretas é sublime e o ambiente à luz de velas traz um charme que lembra as melhores trattorias de Roma."</p>
+              <h4 class="testimonial-author text-light">Arthur Mendonça</h4>
+              <span class="testimonial-role">Crítico de Gastronomia</span>
+            </div>
+          </div>
+          
+          <!-- Testimonial 2 -->
+          <div class="carousel-item">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"O serviço é impecável. Fizemos a reserva online de forma super rápida e a recepção foi calorosa. A carta de vinhos harmoniza perfeitamente com o Filetto ai Tre Pepi. Recomendo fortemente a experiência completa."</p>
+              <h4 class="testimonial-author text-light">Mariana Villas Boas</h4>
+              <span class="testimonial-role">Sommelière & Sommelier</span>
+            </div>
+          </div>
+          
+          <!-- Testimonial 3 -->
+          <div class="carousel-item">
+            <div class="testimonial-card">
+              <p class="testimonial-quote">"Espetacular. A sobremesa tiramisù desconstruída fechou a noite de ouro. A apresentação dos pratos é uma obra de arte e o sabor faz jus à alta culinária. Voltarei com certeza."</p>
+              <h4 class="testimonial-author text-light">Pedro Henrique Silva</h4>
+              <span class="testimonial-role">Cliente VIP</span>
+            </div>
+          </div>
+
+        </div>
+        
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(70%) sepia(20%) saturate(1000%) hue-rotate(10deg);"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(70%) sepia(20%) saturate(1000%) hue-rotate(10deg);"></span>
+          <span class="visually-hidden">Próximo</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section class="reservation-section reveal" id="reservar">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="reservation-container">
+            <div class="text-center mb-4">
+              <span class="section-subtitle">Reserve Seu Lugar</span>
+              <h2 class="section-title text-light">Celebre Momentos <span class="text-gold">Únicos Conosco</span></h2>
+              <p class="text-light-50 small mt-2">Reservas online recomendadas com até 48 horas de antecedência.</p>
+            </div>
+            
+            <form id="reservationForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="resName" class="form-label text-gold small">Nome Completo</label>
+                  <input type="text" class="form-control" id="resName" placeholder="Seu nome completo" required>
+                  <div class="invalid-feedback text-danger small">Por favor, insira seu nome completo.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="resEmail" class="form-label text-gold small">E-mail para Confirmação</label>
+                  <input type="email" class="form-control" id="resEmail" placeholder="seu-email@dominio.com" required>
+                  <div class="invalid-feedback text-danger small">Por favor, insira um e-mail válido.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="resPhone" class="form-label text-gold small">Telefone / Celular</label>
+                  <input type="tel" class="form-control" id="resPhone" placeholder="(00) 99999-9999" required>
+                  <div class="invalid-feedback text-danger small">Por favor, insira seu telefone.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="resGuests" class="form-label text-gold small">Número de Convidados</label>
+                  <select class="form-select" id="resGuests" required>
+                    <option value="" disabled selected>Escolha o número de pessoas</option>
+                    <option value="1">1 Pessoa</option>
+                    <option value="2">2 Pessoas</option>
+                    <option value="3">3 Pessoas</option>
+                    <option value="4">4 Pessoas</option>
+                    <option value="5">5 Pessoas</option>
+                    <option value="6">6 ou mais pessoas</option>
+                  </select>
+                  <div class="invalid-feedback text-danger small">Selecione o número de convidados.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="resDate" class="form-label text-gold small">Data da Reserva</label>
+                  <input type="date" class="form-control" id="resDate" required>
+                  <div class="invalid-feedback text-danger small">Escolha uma data futura para a reserva.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="resTime" class="form-label text-gold small">Horário</label>
+                  <select class="form-select" id="resTime" required>
+                    <option value="" disabled selected>Selecione um horário</option>
+                    <option value="19:00">19:00</option>
+                    <option value="19:30">19:30</option>
+                    <option value="20:00">20:00</option>
+                    <option value="20:30">20:30</option>
+                    <option value="21:00">21:00</option>
+                    <option value="21:30">21:30</option>
+                    <option value="22:00">22:00</option>
+                  </select>
+                  <div class="invalid-feedback text-danger small">Selecione o horário desejado.</div>
+                </div>
+                <div class="col-12">
+                  <label for="resNotes" class="form-label text-gold small">Solicitações Especiais (Opcional)</label>
+                  <textarea class="form-control" id="resNotes" rows="3" placeholder="Restrições alimentares, celebração de aniversário, mesa preferencial..."></textarea>
+                </div>
+                <div class="col-12 text-center mt-4">
+                  <button type="submit" class="btn-gold w-100" id="btn-submit-reservation">Solicitar Reserva</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-logo text-light" href="#home">L'<span>Anima</span></a>
+          <p class="text-muted">Levando a alma da alta gastronomia italiana à sua mesa. Uma fusão de técnicas modernas, respeito ao ingrediente e sofisticação.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Acesse nosso Instagram" id="social-instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Acesse nosso Facebook" id="social-facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon" aria-label="Fale conosco no WhatsApp" id="social-whatsapp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-6">
+          <h5 class="footer-title">Horário de Funcionamento</h5>
+          <ul class="footer-contact-list">
+            <li><strong class="text-gold">Terça a Quinta:</strong> 19:00 - 23:30</li>
+            <li><strong class="text-gold">Sexta e Sábado:</strong> 18:30 - 00:30</li>
+            <li><strong class="text-gold">Domingo:</strong> 12:00 - 16:30</li>
+            <li><strong class="text-gold">Segunda:</strong> Fechado</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12">
+          <h5 class="footer-title">Contato & Localização</h5>
+          <ul class="footer-contact-list">
+            <li><i class="bi bi-geo-alt"></i> Av. das Esmeraldas, 1420 - Jardins, São Paulo - SP</li>
+            <li><i class="bi bi-telephone"></i> +55 (11) 3088-9990</li>
+            <li><i class="bi bi-envelope"></i> reservas@lanimaristorante.com.br</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="row copyright">
+        <div class="col-md-6 text-center text-md-start">
+          <p>&copy; 2026 L'Anima Ristorante. Todos os direitos reservados.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end">
+          <p>Feito com paixão pela culinária.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 Bundle with Popper Local -->
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="app.js"></script>
+</body>
+</html>
